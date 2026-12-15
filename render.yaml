@@ -1,0 +1,16 @@
+# Blueprint do Render: cria o serviço web gratuito a partir deste repositório.
+# As variáveis DATABASE_URL (Neon) e GOAL_API_KEY (chave gratuita da
+# GOAL API) são coladas manualmente no painel do Render, nunca neste arquivo.
+services:
+  - type: web
+    name: bolao-entre-amigos
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: GOAL_API_KEY
+        sync: false
