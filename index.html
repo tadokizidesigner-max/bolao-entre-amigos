@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bolão entre Amigos — Futebol 2027</title>
+<meta name="description" content="Bolão de futebol entre amigos, sem dinheiro: palpites de jogos de Atlético-MG e Cruzeiro em 2027, grupos e rankings.">
+<meta name="theme-color" content="#101828">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bolão Amigos">
+<style>
+  :root{--blue:#0b4ea2;--ink:#14181f;--bg:#f4f6f9;--card:#fff;--muted:#667085;--gold:#f5b301;--line:#e2e7ee}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header.banner{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;color:#fff;overflow:hidden}
+  .side{padding:22px 14px;text-align:center}
+  .side.galo{background:repeating-linear-gradient(90deg,#111 0 34px,#fff 34px 68px);color:#111}
+  .side.galo .inner{background:rgba(255,255,255,.92);border-radius:14px;padding:10px 6px}
+  .side.raposa{background:linear-gradient(160deg,#0b4ea2,#06356e)}
+  .side.raposa .inner{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 6px}
+  .mascot{font-size:44px;line-height:1}
+  .side b{display:block;font-size:15px;margin-top:4px}
+  .side span{font-size:12px;opacity:.85}
+  .center{background:#101828;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px 18px;text-align:center;min-width:210px}
+  .center h1{margin:0;font-size:26px;line-height:1.1}
+  .center .seal{margin-top:8px;background:var(--gold);color:#111;font-weight:700;border-radius:999px;padding:3px 12px;font-size:13px}
+  .center p{margin:8px 0 0;font-size:12px;color:#cbd5e1}
+  main{max-width:880px;margin:0 auto;padding:18px 14px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  h2{margin:0 0 12px;font-size:19px} h3{margin:18px 0 8px;font-size:16px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+  button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;margin-top:14px}
+  button.secondary{background:#eef2f7;color:var(--ink)} button.gold{background:var(--gold);color:#111}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tabs button{margin:0;background:#e8edf3;color:var(--ink);padding:9px 14px}
+  .tabs button.active{background:var(--ink);color:#fff}
+  .msg{padding:12px 14px;border-radius:10px;margin-bottom:14px;display:none}
+  .msg.error{background:#fdecec;color:#8a1f1f;display:block}
+  .msg.ok{background:#e7f6ec;color:#14532d;display:block}
+  .match{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .match .meta{font-size:12px;color:var(--muted)}
+  .match .teams{font-size:18px;font-weight:700;margin:6px 0}
+  .badge{display:inline-block;background:var(--gold);color:#111;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;vertical-align:middle}
+  .scoreInputs{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .scoreInputs input{width:70px;text-align:center}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:15px}
+  th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .code{font-family:ui-monospace,monospace;font-size:20px;font-weight:700;letter-spacing:.15em;background:#eef2f7;border-radius:10px;padding:8px 14px;display:inline-block}
+  .muted{color:var(--muted);font-size:13px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+  .hidden{display:none}
+  @media(max-width:620px){.center{min-width:150px}.center h1{font-size:19px}.mascot{font-size:32px}.side b{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="banner">
+  <div class="side galo"><div class="inner"><div class="mascot">🐓</div><b>Atlético-MG</b><span>Galo</span></div></div>
+  <div class="center"><h1>Bolão entre Amigos</h1><div class="seal">Futebol 2027</div><p>Sem dinheiro — só pontos e ranking</p></div>
+  <div class="side raposa"><div class="inner"><div class="mascot">🦊</div><b>Cruzeiro</b><span>Raposa</span></div></div>
+</header>
+
+<main>
+  <div id="msg" class="msg"></div>
+
+  <section id="installCard" class="card hidden">
+    <h2>📱 Instalar app</h2>
+    <p id="installText" class="muted" style="margin:0">Instale o Bolão entre Amigos na tela inicial do celular e abra como um app, sem precisar digitar o link toda vez.</p>
+    <button id="installBtn" class="gold hidden">Instalar app</button>
+  </section>
+
+  <section id="authView" class="card hidden">
+    <h2>Entrar no bolão</h2>
+    <p class="muted">Use um nome e um PIN de 4 a 8 números. Na primeira vez, toque em “Criar conta”.</p>
+    <label for="authName">Seu nome</label>
+    <input id="authName" autocomplete="username" placeholder="Ex.: Luiz">
+    <label for="authPin">PIN (4 a 8 números)</label>
+    <input id="authPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••">
+    <div class="row">
+      <button id="loginBtn">Entrar</button>
+      <button id="registerBtn" class="gold">Criar conta</button>
+    </div>
+  </section>
+
+  <section id="groupsView" class="hidden">
+    <div class="topbar"><h2 style="margin:0">Meus grupos</h2><span><span id="whoami" class="muted"></span> <button id="logoutBtn" class="secondary" style="margin:0">Sair</button></span></div>
+    <div id="groupList"></div>
+    <div class="card">
+      <h3 style="margin-top:0">Criar um grupo</h3>
+      <label for="newGroupName">Nome do grupo</label>
+      <input id="newGroupName" placeholder="Ex.: Família, Trabalho, BOPe...">
+      <button id="createGroupBtn">Criar grupo</button>
+      <h3>Entrar num grupo de um amigo</h3>
+      <label for="joinCode">Código de convite</label>
+      <input id="joinCode" placeholder="Ex.: ABC234" style="text-transform:uppercase">
+      <button id="joinGroupBtn" class="secondary">Entrar com código</button>
+    </div>
+  </section>
+
+  <section id="groupView" class="hidden">
+    <div class="topbar">
+      <button id="backBtn" class="secondary" style="margin:0">← Meus grupos</button>
+      <span class="muted">Convite: <span id="groupCode" class="code"></span></span>
+    </div>
+    <h2 id="groupName"></h2>
+    <p id="groupMembers" class="muted"></p>
+    <div class="tabs">
+      <button data-tab="jogos" class="active">Jogos</button>
+      <button data-tab="temporada">Campeões e tabela</button>
+      <button data-tab="rankings">Rankings</button>
+      <button data-tab="organizador" id="organizerTab">Organizador</button>
+    </div>
+    <div id="tab-jogos"></div>
+    <div id="tab-temporada" class="hidden"></div>
+    <div id="tab-rankings" class="hidden"></div>
+    <div id="tab-organizador" class="hidden"></div>
+  </section>
+
+  <section class="card">
+    <h2>Como pontua</h2>
+    <p>Placar exato: <b>5 pontos</b>. Acertou vencedor ou empate errando o placar: <b>2 pontos</b>.
+    Palpite até <b>10 minutos antes</b> do jogo. No clássico Galo x Raposa são <b>2 palpites</b> e os dois somam — repetir o placar e cravar dobra os pontos.
+    Campeão de cada campeonato e cada posição exata da tabela final do Brasileirão valem <b>10 pontos</b>, com palpites até <b>10/01/2027</b>.</p>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let token = localStorage.getItem('bolao_token') || '';
+let me = null, currentGroupId = null, detail = null;
+
+function showMsg(text, ok) {
+  const m = $('msg');
+  m.textContent = text;
+  m.className = 'msg ' + (ok ? 'ok' : 'error');
+  if (ok) setTimeout(() => { m.className = 'msg'; }, 4000);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    method: options.method || 'GET',
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+    body: options.body ? JSON.stringify(options.body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Algo deu errado. Tente de novo.');
+  return data;
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(iso) {
+  return new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+}
+function show(view) {
+  for (const v of ['authView', 'groupsView', 'groupView']) $(v).classList.toggle('hidden', v !== view);
+}
+
+async function boot() {
+  if (!token) return show('authView');
+  try {
+    me = (await api('/api/me')).user;
+    await loadGroups();
+  } catch { token = ''; localStorage.removeItem('bolao_token'); show('authView'); }
+}
+async function loadGroups() {
+  const { groups } = await api('/api/groups');
+  $('whoami').textContent = 'Olá, ' + me.name;
+  $('groupList').innerHTML = groups.length ? groups.map(g => `
+    <div class="card"><h3 style="margin-top:0">${esc(g.name)}</h3>
+    <p class="muted">${g.members.length} participante(s) · código <b>${esc(g.code)}</b></p>
+    <button onclick="openGroup('${g.id}')">Abrir grupo</button></div>`).join('')
+    : '<div class="card"><p class="muted">Você ainda não está em nenhum grupo. Crie um ou entre com o código de um amigo.</p></div>';
+  show('groupsView');
+}
+window.openGroup = async function (groupId) {
+  currentGroupId = groupId;
+  detail = await api('/api/groups/' + groupId);
+  renderGroup();
+  show('groupView');
+};
+function isOwner() { return detail && detail.group.ownerId === me.id; }
+
+function renderGroup() {
+  $('groupName').textContent = detail.group.name;
+  $('groupCode').textContent = detail.group.code;
+  $('groupMembers').textContent = 'Participantes: ' + detail.group.members.map(m => m.name + (m.owner ? ' (organizador)' : '')).join(', ');
+  $('organizerTab').style.display = isOwner() ? '' : 'none';
+  renderMatches(); renderSeason(); renderRankings(); renderOrganizer();
+}
+
+function renderMatches() {
+  const el = $('tab-jogos');
+  if (!detail.matches.length) {
+    el.innerHTML = '<div class="card"><p class="muted">Nenhum jogo ainda. O organizador pode importar automaticamente pela GOAL API ou cadastrar manualmente na aba Organizador.</p></div>';
+    return;
+  }
+  const now = new Date(detail.serverNow);
+  el.innerHTML = detail.matches.map(m => {
+    const closed = now >= new Date(m.deadline) || !!m.result;
+    const mine = m.myPrediction || (m.classic ? [[0,0],[0,0]] : [[0,0]]);
+    const inputs = mine.map((s, i) => `
+      <div class="scoreInputs"><span class="muted">Palpite ${m.classic ? i + 1 : ''}</span>
+      <input type="number" min="0" max="30" id="p-${m.id}-${i}-h" value="${s[0]}" ${closed ? 'disabled' : ''}> x
+      <input type="number" min="0" max="30" id="p-${m.id}-${i}-a" value="${s[1]}" ${closed ? 'disabled' : ''}></div>`).join('');
+    return `<div class="card match">
+      <div class="meta">${esc(m.competition)} · ${fmtDate(m.kickoff)} ${m.classic ? '<span class="badge">CLÁSSICO · 2 PALPITES</span>' : ''}</div>
+      <div class="teams">${esc(m.home)} x ${esc(m.away)}${m.result ? ` — ${m.result[0]} x ${m.result[1]}` : ''}</div>
+      <div class="muted">${m.result ? 'Jogo encerrado.' : closed ? 'Palpites fechados (prazo: 10 min antes).' : 'Palpitar até ' + fmtDate(m.deadline) + '.'}${m.myPrediction ? ' Seu palpite está salvo.' : ''}</div>
+      ${inputs}
+      ${closed ? '' : `<button onclick="savePrediction('${m.id}', ${m.classic ? 2 : 1})">Salvar palpite</button>`}
+    </div>`;
+  }).join('');
+}
+window.savePrediction = async function (matchId, count) {
+  try {
+    const scores = [];
+    for (let i = 0; i < count; i++) {
+      scores.push([Number($(`p-${matchId}-${i}-h`).value), Number($(`p-${matchId}-${i}-a`).value)]);
+    }
+    detail = await api(`/api/groups/${currentGroupId}/matches/${matchId}/prediction`, { method: 'POST', body: { scores } });
+    renderGroup(); showMsg('Palpite salvo!', true);
+  } catch (e) { showMsg(e.message); }
+};
+
+function seasonForm(prefix, values, buttonLabel, handler) {
+  const champions = detail.competitions.map(comp => `
+    <label>${esc(comp)} — campeão</label>
+    <input id="${prefix}-champ-${esc(comp)}" value="${esc(values?.champions?.[comp] || '')}" placeholder="Nome do time">`).join('');
+  const table = Array.from({ length: 20 }, (_, i) => `
+    <label>${i + 1}º lugar</label>
+    <input id="${prefix}-table-${i}" value="${esc(values?.table?.[i] || '')}" placeholder="Nome do time">`).join('');
+  return `<div class="card"><h3 style="margin-top:0">Campeões de cada campeonato (10 pts cada)</h3>${champions}
+    <h3>Tabela final do Brasileirão, 1 a 20 (10 pts por posição exata)</h3>${table}
+    <button onclick="${handler}('${prefix}')">${buttonLabel}</button></div>`;
+}
+function readSeason(prefix) {
+  const champions = {};
+  for (const comp of detail.competitions) champions[comp] = $(`${prefix}-champ-${comp}`).value.trim();
+  const table = Array.from({ length: 20 }, (_, i) => $(`${prefix}-table-${i}`).value.trim());
+  return { champions, table: table.some(Boolean) ? table : [] };
+}
+function renderSeason() {
+  $('tab-temporada').innerHTML =
+    `<div class="card"><p class="muted">Palpites de campeão e tabela até <b>10/01/2027</b>. Depois travam.</p></div>` +
+    seasonForm('mine', detail.myLongterm, 'Salvar meus palpites da temporada', 'saveLongterm');
+}
+window.saveLongterm = async function (prefix) {
+  try {
+    detail = await api(`/api/groups/${currentGroupId}/longterm`, { method: 'POST', body: readSeason(prefix) });
+    renderGroup(); showMsg('Palpites da temporada salvos!', true);
+  } catch (e) { showMsg(e.message); }
+};
+
+function rankingTable(title, rows, valueLabel, key) {
+  return `<div class="card"><h3 style="margin-top:0">${title}</h3><table>
+    <tr><th>#</th><th>Jogador</th><th>${valueLabel}</th></tr>
+    ${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}${r.userId === me.id ? ' (você)' : ''}</td><td><b>${r[key]}</b></td></tr>`).join('')}
+    </table></div>`;
+}
+function renderRankings() {
+  $('tab-rankings').innerHTML =
+    rankingTable('Placar Geral', detail.rankings.general, 'Pontos', 'points') +
+    rankingTable('Placares exatos', detail.rankings.exact, 'Cravadas', 'exact');
+}
+
+function renderOrganizer() {
+  const el = $('tab-organizador');
+  if (!isOwner()) { el.innerHTML = ''; return; }
+  const compOptions = detail.competitions.map(c => `<option>${esc(c)}</option>`).join('');
+  const resultForms = detail.matches.map(m => `
+    <div class="match"><div class="teams" style="font-size:16px">${esc(m.home)} x ${esc(m.away)}</div>
+    <div class="meta">${esc(m.competition)} · ${fmtDate(m.kickoff)}</div>
+    <div class="scoreInputs"><input type="number" min="0" max="30" id="r-${m.id}-h" value="${m.result ? m.result[0] : 0}"> x
+    <input type="number" min="0" max="30" id="r-${m.id}-a" value="${m.result ? m.result[1] : 0}">
+    <button class="secondary" style="margin:0" onclick="saveResult('${m.id}')">${m.result ? 'Corrigir resultado' : 'Lançar resultado'}</button></div></div>`).join('');
+  const imp = detail.import || {};
+  const impStatus = !imp.configured
+    ? 'Aguardando configuração: cadastre a chave gratuita da GOAL API na variável GOAL_API_KEY no painel do Render (nunca aqui no app nem em conversa).'
+    : imp.message || 'Chave da GOAL API configurada. Toque em sincronizar para importar os jogos de 2027.';
+  el.innerHTML = `
+    <div class="card"><h3 style="margin-top:0">Importação automática — GOAL API</h3>
+      <p class="muted">Importa só jogos de Atlético-MG e Cruzeiro em 2027, nos campeonatos oficiais, atualiza horários e placares finais e recalcula os rankings. O cadastro manual abaixo continua como reserva.</p>
+      <p>${esc(impStatus)}${imp.lastSyncAt ? `<br><span class="muted">Última sincronização: ${fmtDate(imp.lastSyncAt)}</span>` : ''}</p>
+      <button id="syncBtn" onclick="syncImport()">Sincronizar agora</button></div>
+    <div class="card"><h3 style="margin-top:0">Cadastrar jogo manualmente (só Atlético-MG ou Cruzeiro, em 2027)</h3>
+      <label>Campeonato</label><select id="matchComp">${compOptions}</select>
+      <div class="row"><div><label>Mandante</label><input id="matchHome" list="teams" placeholder="Atlético-MG"></div>
+      <div><label>Visitante</label><input id="matchAway" list="teams" placeholder="Cruzeiro"></div></div>
+      <datalist id="teams"><option value="Atlético-MG"></option><option value="Cruzeiro"></option></datalist>
+      <label>Data e hora do jogo</label><input id="matchKickoff" type="datetime-local">
+      <button onclick="addMatch()">Cadastrar jogo</button></div>
+    <div class="card"><h3 style="margin-top:0">Resultados</h3>${resultForms || '<p class="muted">Nenhum jogo cadastrado.</p>'}</div>
+    <div class="card"><h3 style="margin-top:0">Conferência oficial do fim da temporada</h3>
+      <p class="muted">Preencha os campeões reais e a tabela final real do Brasileirão para pontuar os palpites de longo prazo.</p></div>
+    ${seasonForm('official', detail.official, 'Salvar conferência oficial', 'saveOfficial')}`;
+}
+window.syncImport = async function () {
+  const btn = $('syncBtn');
+  try {
+    if (btn) { btn.disabled = true; btn.textContent = 'Sincronizando...'; }
+    const data = await api(`/api/groups/${currentGroupId}/import/sync`, { method: 'POST', body: {} });
+    detail = data.detail;
+    renderGroup();
+    showMsg(data.import.message, data.import.status === 'ok');
+  } catch (e) { showMsg(e.message); if (btn) { btn.disabled = false; btn.textContent = 'Sincronizar agora'; } }
+};
+window.addMatch = async function () {
+  try {
+    const kickoffLocal = $('matchKickoff').value;
+    if (!kickoffLocal) throw new Error('Informe a data e a hora do jogo.');
+    await api(`/api/groups/${currentGroupId}/matches`, { method: 'POST', body: {
+      competition: $('matchComp').value, home: $('matchHome').value, away: $('matchAway').value,
+      kickoff: new Date(kickoffLocal).toISOString(),
+    }});
+    detail = await api('/api/groups/' + currentGroupId);
+    renderGroup(); showMsg('Jogo cadastrado!', true);
+  } catch (e) { showMsg(e.message); }
+};
+window.saveResult = async function (matchId) {
+  try {
+    detail = await api(`/api/groups/${currentGroupId}/matches/${matchId}/result`, { method: 'POST', body: {
+      homeGoals: Number($(`r-${matchId}-h`).value), awayGoals: Number($(`r-${matchId}-a`).value),
+    }});
+    renderGroup(); showMsg('Resultado lançado e rankings atualizados!', true);
+  } catch (e) { showMsg(e.message); }
+};
+window.saveOfficial = async function (prefix) {
+  try {
+    detail = await api(`/api/groups/${currentGroupId}/official`, { method: 'POST', body: readSeason(prefix) });
+    renderGroup(); showMsg('Conferência oficial salva!', true);
+  } catch (e) { showMsg(e.message); }
+};
+
+async function auth(path) {
+  try {
+    const data = await api(path, { method: 'POST', body: { name: $('authName').value, pin: $('authPin').value } });
+    token = data.token; me = data.user;
+    localStorage.setItem('bolao_token', token);
+    await loadGroups();
+  } catch (e) { showMsg(e.message); }
+}
+$('loginBtn').onclick = () => auth('/api/login');
+$('registerBtn').onclick = () => auth('/api/register');
+$('logoutBtn').onclick = async () => {
+  try { await api('/api/logout', { method: 'POST', body: {} }); } catch {}
+  token = ''; me = null; localStorage.removeItem('bolao_token'); show('authView');
+};
+$('createGroupBtn').onclick = async () => {
+  try {
+    const { group } = await api('/api/groups', { method: 'POST', body: { name: $('newGroupName').value } });
+    showMsg('Grupo criado! Código de convite: ' + group.code, true);
+    await openGroup(group.id);
+  } catch (e) { showMsg(e.message); }
+};
+$('joinGroupBtn').onclick = async () => {
+  try {
+    const { group } = await api('/api/groups/join', { method: 'POST', body: { code: $('joinCode').value } });
+    await openGroup(group.id);
+  } catch (e) { showMsg(e.message); }
+};
+$('backBtn').onclick = loadGroups;
+document.querySelectorAll('.tabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b === btn));
+    for (const t of ['jogos', 'temporada', 'rankings', 'organizador']) {
+      $('tab-' + t).classList.toggle('hidden', t !== btn.dataset.tab);
+    }
+  };
+});
+boot();
+
+/* --- App instalável (PWA) --- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+(function setupInstall() {
+  const card = $('installCard'), btn = $('installBtn'), text = $('installText');
+  const installed = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (installed) {
+    card.classList.remove('hidden');
+    text.textContent = '✅ App instalado! Você já está usando o Bolão entre Amigos como app neste celular.';
+    return;
+  }
+  const ua = navigator.userAgent || '';
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    card.classList.remove('hidden');
+    btn.classList.remove('hidden');
+  });
+  btn.onclick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice.catch(() => null);
+    deferredPrompt = null;
+    btn.classList.add('hidden');
+    if (choice && choice.outcome === 'accepted') {
+      text.textContent = '✅ Instalando... o ícone do Bolão entre Amigos vai aparecer na sua tela inicial.';
+    } else {
+      text.textContent = 'Sem problema: você pode instalar depois pelo menu do navegador, em “Instalar app” ou “Adicionar à tela inicial”.';
+    }
+  };
+  window.addEventListener('appinstalled', () => {
+    card.classList.remove('hidden');
+    btn.classList.add('hidden');
+    text.textContent = '✅ App instalado! Abra o Bolão entre Amigos pelo ícone na tela inicial.';
+  });
+  if (isIOS) {
+    card.classList.remove('hidden');
+    text.innerHTML = 'No iPhone/iPad: toque em <b>Compartilhar</b> (o quadrado com a seta para cima) e depois em <b>Adicionar à Tela de Início</b>. Pronto: o Bolão vira um app com ícone próprio.';
+  }
+})();
+</script>
+</body>
+</html>
