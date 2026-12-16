@@ -20,6 +20,11 @@ Só entram jogos de **Atlético-MG e Cruzeiro em 2027**, nos campeonatos oficiai
   recalcula os rankings, sem duplicar jogos. O cadastro **manual** continua como reserva
   para qualquer jogo que a fonte ainda não tenha.
 - Banner Galo x Raposa em ilustração própria, sem escudos oficiais.
+- **App instalável no celular (PWA):** pelo mesmo link, dá para instalar na tela inicial
+  do Android e do iPhone, com ícone próprio e abertura em tela cheia, sem loja de apps.
+  O cache guarda só a casca do app (tela e ícones); jogos, palpites e rankings são
+  sempre buscados na hora, nunca de cache velho. Sem internet, o app avisa que precisa
+  de conexão.
 
 ## Pilha escolhida (e por quê)
 
@@ -95,6 +100,42 @@ nem em conversa.
    fonte ainda não tiver, cadastre manualmente na mesma aba.
 4. No fim da temporada, preencha a **conferência oficial** (campeões reais e tabela final real)
    na aba Organizador para pontuar os palpites de longo prazo.
+
+## Instalar como app no celular
+
+Não precisa de Google Play nem App Store: o mesmo link instala como app.
+
+- **Android (Chrome):** abra o link do app e toque no botão **Instalar app** que
+  aparece na tela inicial do Bolão. Se ele não aparecer, toque nos três pontinhos do
+  Chrome e escolha **Instalar app** ou **Adicionar à tela inicial**.
+- **iPhone/iPad (Safari):** abra o link, toque em **Compartilhar** (o quadrado com a
+  seta para cima) e depois em **Adicionar à Tela de Início**.
+
+Depois de instalado, o Bolão entre Amigos ganha ícone próprio na tela inicial e abre
+em tela cheia, como um app de loja. As contas, grupos e palpites são os mesmos do
+link — instalar não cria uma conta nova nem apaga nada.
+
+### Arquivos da versão instalável (para subir no GitHub)
+
+Se o app já estava publicado e você só quer atualizar para a versão instalável,
+suba estes arquivos mantendo cada um no seu lugar — atenção: os arquivos de dentro
+de `public/` precisam continuar **dentro da pasta `public`** no GitHub (se o upload
+achatar a pasta, renomeie cada arquivo para `public/nome-do-arquivo` pelo lápis de
+editar, como foi feito com o `index.html`):
+
+- `public/index.html` (alterado)
+- `public/manifest.webmanifest` (novo)
+- `public/sw.js` (novo)
+- `public/icon-192.png` (novo)
+- `public/icon-512.png` (novo)
+- `public/icon-maskable-512.png` (novo)
+- `public/apple-touch-icon.png` (novo)
+- `server.js` (alterado)
+- `README.md` (alterado, opcional)
+
+Depois do upload, o Render republica sozinho no mesmo link e os dados dos amigos
+ficam preservados no Neon. Quem já tinha o link aberto pode precisar fechar e abrir
+de novo uma vez para o navegador reconhecer a versão instalável.
 
 ## Variáveis de ambiente
 

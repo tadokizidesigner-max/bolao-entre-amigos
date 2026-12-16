@@ -560,8 +560,16 @@ function createApp(opts = {}) {
       const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
       const full = path.join(__dirname, 'public', path.basename(file));
       if (fs.existsSync(full) && fs.statSync(full).isFile()) {
-        const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };
-        res.writeHead(200, { 'Content-Type': types[path.extname(full)] || 'application/octet-stream' });
+        const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json; charset=utf-8', '.json': 'application/json; charset=utf-8' };
+        const base = path.basename(full);
+        // Service worker, manifest e HTML nunca ficam presos em cache do navegador;
+        // ícones podem ser cacheados por um dia.
+        const cacheControl = base.endsWith('.png')
+          ? 'public, max-age=86400'
+          : 'no-cache';
+        const headers = { 'Content-Type': types[path.extname(full)] || 'application/octet-stream', 'Cache-Control': cacheControl };
+        if (base === 'sw.js') headers['Service-Worker-Allowed'] = '/';
+        res.writeHead(200, headers);
         return res.end(fs.readFileSync(full));
       }
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
