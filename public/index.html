@@ -2,8 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bolão entre Amigos — Futebol 2027</title>
+<meta name="description" content="Bolão de futebol entre amigos, sem dinheiro: palpites de jogos de Atlético-MG e Cruzeiro em 2027, grupos e rankings.">
+<meta name="theme-color" content="#101828">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bolão Amigos">
 <style>
   :root{--blue:#0b4ea2;--ink:#14181f;--bg:#f4f6f9;--card:#fff;--muted:#667085;--gold:#f5b301;--line:#e2e7ee}
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
@@ -60,6 +69,12 @@
 
 <main>
   <div id="msg" class="msg"></div>
+
+  <section id="installCard" class="card hidden">
+    <h2>📱 Instalar app</h2>
+    <p id="installText" class="muted" style="margin:0">Instale o Bolão entre Amigos na tela inicial do celular e abra como um app, sem precisar digitar o link toda vez.</p>
+    <button id="installBtn" class="gold hidden">Instalar app</button>
+  </section>
 
   <section id="authView" class="card hidden">
     <h2>Entrar no bolão</h2>
@@ -359,6 +374,52 @@ document.querySelectorAll('.tabs button').forEach(btn => {
   };
 });
 boot();
+
+/* --- App instalável (PWA) --- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+(function setupInstall() {
+  const card = $('installCard'), btn = $('installBtn'), text = $('installText');
+  const installed = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (installed) {
+    card.classList.remove('hidden');
+    text.textContent = '✅ App instalado! Você já está usando o Bolão entre Amigos como app neste celular.';
+    return;
+  }
+  const ua = navigator.userAgent || '';
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    card.classList.remove('hidden');
+    btn.classList.remove('hidden');
+  });
+  btn.onclick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice.catch(() => null);
+    deferredPrompt = null;
+    btn.classList.add('hidden');
+    if (choice && choice.outcome === 'accepted') {
+      text.textContent = '✅ Instalando... o ícone do Bolão entre Amigos vai aparecer na sua tela inicial.';
+    } else {
+      text.textContent = 'Sem problema: você pode instalar depois pelo menu do navegador, em “Instalar app” ou “Adicionar à tela inicial”.';
+    }
+  };
+  window.addEventListener('appinstalled', () => {
+    card.classList.remove('hidden');
+    btn.classList.add('hidden');
+    text.textContent = '✅ App instalado! Abra o Bolão entre Amigos pelo ícone na tela inicial.';
+  });
+  if (isIOS) {
+    card.classList.remove('hidden');
+    text.innerHTML = 'No iPhone/iPad: toque em <b>Compartilhar</b> (o quadrado com a seta para cima) e depois em <b>Adicionar à Tela de Início</b>. Pronto: o Bolão vira um app com ícone próprio.';
+  }
+})();
 </script>
 </body>
 </html>
